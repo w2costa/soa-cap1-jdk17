@@ -30,4 +30,16 @@ public class LivroDAO {
         return livros;
     }
 
+    public List<Livro> listarLivros(Integer numeroDaPagina, Integer tamanhoDaPagina) {
+
+        int indiceInicial = numeroDaPagina * tamanhoDaPagina;
+        int indiceFinal = indiceInicial + tamanhoDaPagina;
+
+        indiceFinal = indiceFinal > livros.size() ? livros.size() : indiceFinal;
+        indiceInicial = indiceInicial > indiceFinal ? indiceFinal : indiceInicial;
+
+        return livros.subList(indiceInicial, indiceFinal);
+
+    }
+
 }

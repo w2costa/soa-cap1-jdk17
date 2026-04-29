@@ -5,15 +5,25 @@ import java.util.List;
 import com.knight.estoque.daos.LivroDAO;
 import com.knight.estoque.modelos.Livro;
 
+import jakarta.jws.WebParam;
+import jakarta.jws.WebResult;
 import jakarta.jws.WebService;
 import jakarta.xml.ws.Endpoint;
 
 @WebService
 public class ListagemLivros {
 
+    @WebResult(name = "livro")
     public List<Livro> listarLivros() {
         LivroDAO livroDAO = obterDAO();
         return livroDAO.listarLivros();
+    }
+
+    @WebResult(name = "livro")
+    public List<Livro> listarLivrosPaginacao(@WebParam(name = "numeroDaPagina") Integer numeroDaPagina, 
+        @WebParam(name = "tamanhoDaPagina") Integer tamanhoDaPagina) {
+        LivroDAO livroDAO = obterDAO();
+        return livroDAO.listarLivros(numeroDaPagina, tamanhoDaPagina);
     }
 
     private LivroDAO obterDAO() {
