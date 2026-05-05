@@ -42,4 +42,8 @@ public class LivroDAO {
 
     }
 
+    public void criarLivro(Livro livro) {
+        livros.add(livro);
+    }
+
 }
